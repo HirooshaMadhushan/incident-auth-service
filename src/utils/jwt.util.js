@@ -1,0 +1,24 @@
+const jwt = require("jsonwebtoken");
+
+// Access Token (short life)
+const generateAccessToken = (user) => {
+  return jwt.sign(
+    { id: user._id, role: user.role },
+    process.env.JWT_SECRET,
+    { expiresIn: "15m" }   // 15 minutes
+  );
+};
+
+// Refresh Token (long life)
+const generateRefreshToken = (user) => {
+  return jwt.sign(
+    { id: user._id },
+    process.env.JWT_SECRET,
+    { expiresIn: "7d" }   // 7 days
+  );
+};
+
+module.exports = {
+  generateAccessToken,
+  generateRefreshToken
+};
